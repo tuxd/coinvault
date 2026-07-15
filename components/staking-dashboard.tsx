@@ -8,7 +8,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 export function StakingDashboard() {
-  const { stakingDashboardContract, isConnected, account, refreshBalances, ethBalance, dETHBalance, sETHBalance } =
+  const { stakingDashboardContract, isConnected, account, refreshBalances, dETHBalance, sETHBalance } =
     useWeb3()
   const [mounted, setMounted] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -37,19 +37,6 @@ export function StakingDashboard() {
           overviewData = await stakingDashboardContract.getStakingOverview()
         } catch (overviewErr) {
           console.error("getStakingOverview reverted:", overviewErr)
-          try {
-            // Attempt to get low-level call result / revert data for diagnostics
-            const data = stakingDashboardContract.interface.encodeFunctionData("getStakingOverview", [])
-            const providerInstance = stakingDashboardContract.provider ?? stakingDashboardContract.signer?.provider
-            if (providerInstance && typeof providerInstance.call === "function") {
-              const callRes = await providerInstance.call({ to: (stakingDashboardContract as any).target ?? (stakingDashboardContract as any).address, data })
-              console.log("provider.call result (raw):", callRes)
-            } else {
-              console.warn("No provider available on contract for diagnostic provider.call. Skipping provider.call.")
-            }
-          } catch (callErr) {
-            console.error("provider.call diagnostic failed:", callErr)
-          }
           throw overviewErr
         }
         setOverview({
@@ -121,7 +108,7 @@ export function StakingDashboard() {
             <h3 className="text-sm font-medium text-lightblue-700">Available Balance</h3>
             <Wallet className="h-5 w-5 text-lightblue-500" />
           </div>
-          <div className="text-2xl font-bold text-lightblue-950">{Number.parseFloat(dETHBalance).toFixed(4)}</div>
+          <div className="text-2xl font-bold text-lightblue-950">{Number.parseFloat(dETHBalance).toFixed(2)}</div>
           <div className="text-sm font-medium text-lightblue-600">dETH</div>
         </div>
 
@@ -130,7 +117,7 @@ export function StakingDashboard() {
             <h3 className="text-sm font-medium text-lightblue-700">Staked Balance</h3>
             <Layers className="h-5 w-5 text-lightblue-500" />
           </div>
-          <div className="text-2xl font-bold text-lightblue-950">{Number.parseFloat(sETHBalance).toFixed(4)}</div>
+          <div className="text-2xl font-bold text-lightblue-950">{Number.parseFloat(sETHBalance).toFixed(2)}</div>
           <div className="text-sm font-medium text-lightblue-600">sETH</div>
         </div>
 
@@ -175,7 +162,7 @@ export function StakingDashboard() {
         </div>
         <div className="text-2xl font-bold text-lightblue-950">{overview.totalStakers}</div>
         <div className="text-sm text-lightblue-700 mt-2">
-          Average stake: {Number.parseFloat(overview.averageStakeAmount).toFixed(4)} ETH
+          Average stake: {Number.parseFloat(overview.averageStakeAmount).toFixed(2)} ETH
         </div>
       </div>
     </div>

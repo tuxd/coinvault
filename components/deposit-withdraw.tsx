@@ -172,7 +172,7 @@ export function DepositWithdraw() {
                   </div>
                 </div>
                 <div className="flex justify-between mt-2 text-sm">
-                  <span className="text-lightblue-700">Available: {Number.parseFloat(ethBalance).toFixed(4)} ETH</span>
+                  <span className="text-lightblue-700">Available: {Number.parseFloat(ethBalance).toFixed(2)} ETH</span>
                   <button onClick={setMaxDeposit} className="text-lightblue-500 hover:underline">
                     Max
                   </button>
@@ -225,7 +225,7 @@ export function DepositWithdraw() {
                 </div>
                 <div className="flex justify-between mt-2 text-sm">
                   <span className="text-lightblue-700">
-                    Available: {Number.parseFloat(dETHBalance).toFixed(4)} dETH
+                    Available: {Number.parseFloat(dETHBalance).toFixed(2)} dETH
                   </span>
                   <button onClick={setMaxWithdraw} className="text-lightblue-500 hover:underline">
                     Max

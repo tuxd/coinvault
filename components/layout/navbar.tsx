@@ -26,6 +26,9 @@ export function Navbar() {
     disconnectWallet,
     isConnected,
     networkName,
+    ethBalance,
+    dETHBalance,
+    sETHBalance,
     refreshBalances,
   } = useWeb3()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -56,7 +59,8 @@ export function Navbar() {
   }, [pathname])
 
   const formatBalance = (balance: string) => {
-    return Number.parseFloat(balance).toFixed(4)
+    const parsedBalance = Number.parseFloat(balance)
+    return Number.isFinite(parsedBalance) ? parsedBalance.toFixed(2) : "0.00"
   }
 
   const copyAddress = () => {
@@ -113,7 +117,11 @@ export function Navbar() {
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="hidden lg:flex items-center space-x-3 bg-lightblue-50 px-4 py-2 rounded-lg">
-                          
+                          <div className="flex items-center gap-3 text-xs font-medium text-lightblue-700">
+                            <span>ETH {formatBalance(ethBalance)}</span>
+                            <span>dETH {formatBalance(dETHBalance)}</span>
+                            <span>sETH {formatBalance(sETHBalance)}</span>
+                          </div>
                           <Button
                             variant="ghost"
                             size="icon"
@@ -181,6 +189,21 @@ export function Navbar() {
                           {account ? `${account.substring(0, 6)}...${account.substring(account.length - 4)}` : ""}
                         </div>
 
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-lightblue-700">ETH</span>
+                            <span className="font-medium">{formatBalance(ethBalance)}</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-lightblue-700">dETH</span>
+                            <span className="font-medium">{formatBalance(dETHBalance)}</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-lightblue-700">sETH</span>
+                            <span className="font-medium">{formatBalance(sETHBalance)}</span>
+                          </div>
+                        </div>
+
                       
                       </div>
 
@@ -224,6 +247,20 @@ export function Navbar() {
                   <DropdownMenuContent align="end" className="w-56">
                     <DropdownMenuLabel>Wallet Balances</DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    <div className="space-y-2 px-2 py-2 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-lightblue-700">ETH</span>
+                        <span className="font-medium">{formatBalance(ethBalance)}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lightblue-700">dETH</span>
+                        <span className="font-medium">{formatBalance(dETHBalance)}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lightblue-700">sETH</span>
+                        <span className="font-medium">{formatBalance(sETHBalance)}</span>
+                      </div>
+                    </div>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={disconnectWallet} className="cursor-pointer text-red-500">
                       <LogOut className="mr-2 h-4 w-4" />

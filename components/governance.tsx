@@ -465,7 +465,10 @@ export function Governance() {
               <p className="text-lightblue-600 max-w-md mx-auto mb-6">
                 Be the first to create a governance proposal and help shape the future of the protocol.
               </p>
-              <Button variant="outline" onClick={() => document.querySelector('[data-value="create"]')?.click()}>
+              <Button
+                variant="outline"
+                onClick={() => (document.querySelector('[data-value="create"]') as HTMLElement | null)?.click()}
+              >
                 Create a Proposal
               </Button>
             </Card>

@@ -270,7 +270,7 @@ export function StakeUnstake() {
                 </div>
                 <div className="flex justify-between mt-2 text-sm">
                   <span className="text-lightblue-700">
-                    Available: {Number.parseFloat(dETHBalance).toFixed(4)} dETH
+                    Available: {Number.parseFloat(dETHBalance).toFixed(2)} dETH
                   </span>
                   <button onClick={setMaxStake} className="text-lightblue-500 hover:underline">
                     Max
@@ -360,7 +360,7 @@ export function StakeUnstake() {
                 </div>
                 <div className="flex justify-between mt-2 text-sm">
                   <span className="text-lightblue-700">
-                    Available: {Number.parseFloat(sETHBalance).toFixed(4)} sETH
+                    Available: {Number.parseFloat(sETHBalance).toFixed(2)} sETH
                   </span>
                   <button onClick={setMaxUnstake} className="text-lightblue-500 hover:underline">
                     Max

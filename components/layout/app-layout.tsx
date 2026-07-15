@@ -41,7 +41,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   const formatBalance = (balance: string) => {
-    return Number.parseFloat(balance).toFixed(4)
+    return Number.parseFloat(balance).toFixed(2)
   }
 
   return (

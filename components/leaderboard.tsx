@@ -151,7 +151,7 @@ export function Leaderboard() {
               <Skeleton className="h-8 w-full" />
             ) : (
               <div className="text-2xl font-bold text-lightblue-900">
-                {Number.parseFloat(stats.totalStaked).toFixed(4)} ETH
+                {Number.parseFloat(stats.totalStaked).toFixed(2)} ETH
               </div>
             )}
           </CardContent>
@@ -226,7 +226,7 @@ export function Leaderboard() {
                       )}
                     </TableCell>
                     <TableCell className="text-right font-mono text-lightblue-800">
-                      {Number.parseFloat(leaderboard.amounts[index]).toFixed(4)} ETH
+                      {Number.parseFloat(leaderboard.amounts[index]).toFixed(2)} ETH
                     </TableCell>
                     <TableCell className="text-right">
                       <Badge

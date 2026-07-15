@@ -40,9 +40,9 @@ export function Header() {
                 <RefreshCw className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
               </Button>
               <div className="hidden md:flex flex-col text-right text-sm">
-                <span className="text-gray-400">ETH: {Number.parseFloat(ethBalance).toFixed(4)}</span>
-                <span className="text-gray-400">dETH: {Number.parseFloat(dETHBalance).toFixed(4)}</span>
-                <span className="text-gray-400">sETH: {Number.parseFloat(sETHBalance).toFixed(4)}</span>
+                <span className="text-gray-400">ETH: {Number.parseFloat(ethBalance).toFixed(2)}</span>
+                <span className="text-gray-400">dETH: {Number.parseFloat(dETHBalance).toFixed(2)}</span>
+                <span className="text-gray-400">sETH: {Number.parseFloat(sETHBalance).toFixed(2)}</span>
               </div>
               <div className="flex flex-col items-end">
                 <Button variant="outline" size="sm">
